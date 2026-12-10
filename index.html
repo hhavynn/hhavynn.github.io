@@ -36,21 +36,20 @@
 
       :root {
         --field: #eef0f7;
-        --wash-1: rgba(167, 139, 250, 0.6);
-        --wash-2: rgba(125, 211, 252, 0.55);
-        --wash-3: rgba(153, 246, 228, 0.5);
+        --wash-1: rgba(147, 197, 253, 0.55);
+        --wash-2: rgba(153, 246, 228, 0.45);
+        --wash-3: rgba(186, 230, 253, 0.55);
         --ink: #141a2e;
         --ink-2: #474e66;
         --ink-3: #5d6480;
-        --accent: #6d28d9;
+        --accent: #1d4ed8;
         --accent-ink: #ffffff;
-        --glass: rgba(255, 255, 255, 0.52);
+        --glass: rgba(255, 255, 255, 0.64);
         --glass-strong: rgba(255, 255, 255, 0.74);
         --glass-edge: rgba(255, 255, 255, 0.9);
         --glass-line: rgba(20, 26, 46, 0.13);
         --rule: rgba(20, 26, 46, 0.1);
-        --shadow: 0 1px 2px rgba(20, 26, 46, 0.05), 0 12px 32px -12px rgba(40, 30, 90, 0.18);
-        --spec: rgba(255, 255, 255, 0.55);
+        --shadow: 0 1px 2px rgba(20, 26, 46, 0.05), 0 12px 32px -12px rgba(20, 30, 60, 0.16);
         --chip: rgba(20, 26, 46, 0.05);
         --radius: 20px;
         color-scheme: light;
@@ -58,21 +57,20 @@
 
       :root[data-theme="dark"] {
         --field: #0b0e1a;
-        --wash-1: rgba(124, 58, 237, 0.36);
+        --wash-1: rgba(37, 99, 235, 0.3);
         --wash-2: rgba(14, 116, 144, 0.32);
         --wash-3: rgba(13, 148, 136, 0.24);
         --ink: #e8eaf3;
         --ink-2: #b2b8cc;
         --ink-3: #9aa1b9;
-        --accent: #c4b5fd;
-        --accent-ink: #1a1033;
-        --glass: rgba(22, 26, 44, 0.56);
+        --accent: #93c5fd;
+        --accent-ink: #0b1530;
+        --glass: rgba(22, 26, 44, 0.68);
         --glass-strong: rgba(22, 26, 44, 0.74);
         --glass-edge: rgba(255, 255, 255, 0.1);
         --glass-line: rgba(255, 255, 255, 0.07);
         --rule: rgba(255, 255, 255, 0.08);
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
-        --spec: rgba(255, 255, 255, 0.07);
         --chip: rgba(255, 255, 255, 0.06);
         color-scheme: dark;
       }
@@ -80,21 +78,20 @@
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
           --field: #0b0e1a;
-          --wash-1: rgba(124, 58, 237, 0.36);
+          --wash-1: rgba(37, 99, 235, 0.3);
           --wash-2: rgba(14, 116, 144, 0.32);
           --wash-3: rgba(13, 148, 136, 0.24);
           --ink: #e8eaf3;
           --ink-2: #b2b8cc;
           --ink-3: #9aa1b9;
-          --accent: #c4b5fd;
-          --accent-ink: #1a1033;
-          --glass: rgba(22, 26, 44, 0.56);
+          --accent: #93c5fd;
+          --accent-ink: #0b1530;
+          --glass: rgba(22, 26, 44, 0.68);
           --glass-strong: rgba(22, 26, 44, 0.74);
           --glass-edge: rgba(255, 255, 255, 0.1);
           --glass-line: rgba(255, 255, 255, 0.07);
           --rule: rgba(255, 255, 255, 0.08);
           --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
-          --spec: rgba(255, 255, 255, 0.07);
           --chip: rgba(255, 255, 255, 0.06);
           color-scheme: dark;
         }
@@ -129,7 +126,7 @@
       /* The color field the glass sits on */
       .field {
         position: fixed;
-        inset: -10vmax;
+        inset: 0;
         z-index: -1;
         pointer-events: none;
         background:
@@ -137,17 +134,8 @@
           radial-gradient(36vmax 32vmax at 90% 36%, var(--wash-2), transparent 70%),
           radial-gradient(42vmax 34vmax at 40% 96%, var(--wash-3), transparent 70%),
           radial-gradient(30vmax 26vmax at 58% 58%, color-mix(in srgb, var(--wash-1) 55%, transparent), transparent 70%);
-        animation: drift 48s ease-in-out infinite alternate;
       }
 
-      @keyframes drift {
-        from {
-          transform: translate3d(0, 0, 0) scale(1);
-        }
-        to {
-          transform: translate3d(-3vmax, 2vmax, 0) scale(1.06);
-        }
-      }
 
       ::selection {
         background: color-mix(in srgb, var(--accent) 28%, transparent);
@@ -199,35 +187,6 @@
         box-shadow:
           inset 0 1px 0 var(--glass-edge),
           var(--shadow);
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
-        backdrop-filter: blur(22px) saturate(150%);
-        isolation: isolate;
-      }
-
-      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-        .glass {
-          background: var(--glass-strong);
-        }
-      }
-
-      .glass.spec::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        z-index: -1;
-        opacity: 0;
-        transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
-        background: radial-gradient(
-          420px circle at var(--mx, 50%) var(--my, 0%),
-          var(--spec),
-          transparent 60%
-        );
-      }
-
-      .glass.spec.lit::before {
-        opacity: 1;
       }
 
       /* Nav */
@@ -245,6 +204,8 @@
         padding: 8px 8px 8px 18px;
         border-radius: 16px;
         background: var(--glass-strong);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
       }
 
       .brand {
@@ -381,8 +342,6 @@
         color: var(--ink);
         border: 1px solid var(--glass-line);
         box-shadow: inset 0 1px 0 var(--glass-edge);
-        -webkit-backdrop-filter: blur(14px);
-        backdrop-filter: blur(14px);
       }
 
       .btn-ghost:hover {
@@ -754,12 +713,6 @@
         html {
           scroll-behavior: auto;
         }
-        .field {
-          animation: none;
-        }
-        .glass.spec::before {
-          display: none;
-        }
         .btn,
         .btn:hover {
           transition: none;
@@ -842,7 +795,7 @@
         <div class="section-head">
           <h2 id="experience-h">Experience</h2>
         </div>
-        <div class="glass spec ledger">
+        <div class="glass ledger">
           <article class="row">
             <p class="when">Sep 2026 – Dec 2026<span>Sunnyvale, CA</span></p>
             <div>
@@ -959,7 +912,7 @@
         <div class="section-head">
           <h2 id="oss-h">Open Source</h2>
         </div>
-        <div class="glass spec ledger">
+        <div class="glass ledger">
           <article class="row">
             <p class="when">Dec 2026<span>TypeScript</span></p>
             <div>
@@ -991,7 +944,7 @@
         <div class="section-head">
           <h2 id="projects-h">Projects</h2>
         </div>
-        <div class="glass spec ledger">
+        <div class="glass ledger">
           <article class="row lead">
             <div>
               <h3>VSA at UCSD Website <span class="org">· Full-stack web platform</span></h3>
@@ -1014,7 +967,7 @@
             </div>
           </article>
         </div>
-        <div class="glass spec ledger stack">
+        <div class="glass ledger stack">
           <article class="row">
             <p class="when">Oct 2026</p>
             <div>
@@ -1110,7 +1063,7 @@
         <div class="section-head">
           <h2 id="leadership-h">Leadership</h2>
         </div>
-        <div class="glass spec ledger">
+        <div class="glass ledger">
           <article class="row">
             <p class="when">May 2026 – Present<span>La Jolla, CA</span></p>
             <div>
@@ -1153,7 +1106,7 @@
           <h2 id="about-h">About</h2>
         </div>
         <div class="split">
-          <div class="glass spec pad">
+          <div class="glass pad">
             <h3>Education</h3>
             <p><strong>University of California, San Diego</strong></p>
             <p>B.S. Mathematics-Computer Science · Sep 2023 – Jun 2027</p>
@@ -1166,7 +1119,7 @@
               Association for Computing Machinery AI
             </p>
           </div>
-          <div class="glass spec pad">
+          <div class="glass pad">
             <h3>Technical skills</h3>
             <dl class="skills">
               <div>
@@ -1198,7 +1151,7 @@
       </section>
 
       <section id="contact" aria-labelledby="contact-h">
-        <div class="glass spec contact">
+        <div class="glass contact">
           <h2 id="contact-h">Let's connect</h2>
           <p>Always open to discussing opportunities, collaborations, or technology.</p>
           <ul class="contact-list">
@@ -1250,21 +1203,6 @@
         sync();
       })();
 
-      (function () {
-        if (!window.matchMedia("(pointer: fine)").matches) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        document.querySelectorAll(".glass.spec").forEach(function (el) {
-          el.addEventListener("pointermove", function (e) {
-            var r = el.getBoundingClientRect();
-            el.style.setProperty("--mx", e.clientX - r.left + "px");
-            el.style.setProperty("--my", e.clientY - r.top + "px");
-            el.classList.add("lit");
-          });
-          el.addEventListener("pointerleave", function () {
-            el.classList.remove("lit");
-          });
-        });
-      })();
     </script>
   </body>
 </html>

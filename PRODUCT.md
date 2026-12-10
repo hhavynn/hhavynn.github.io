@@ -31,7 +31,7 @@ A Math-CS student at UC San Diego with three real engineering internships in 202
 ## Brand Commitments
 
 - Owner's visual brief (2026-12-09): a modern glass look that is not flashy, easy to skim, and good in both light and dark mode.
-- Violet is the accent on the owner's GitHub profile README (`#7c3aed` range).
+- The site accent is cobalt blue (`#1d4ed8`); the owner did not want purple, so it no longer matches the violet on the GitHub profile README.
 
 ## Evidence on Hand
 

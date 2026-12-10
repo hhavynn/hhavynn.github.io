@@ -2,16 +2,16 @@
 name: Havyn Nguyen Portfolio
 description: Frosted reading panes over a slow, soft color field, in light and dark.
 colors:
-  accent: "#6d28d9"
+  accent: "#1d4ed8"
   accent-ink: "#ffffff"
-  accent-dark: "#c4b5fd"
-  accent-ink-dark: "#1a1033"
+  accent-dark: "#93c5fd"
+  accent-ink-dark: "#0b1530"
   field: "#eef0f7"
   field-dark: "#0b0e1a"
-  wash-violet: "rgba(167, 139, 250, 0.6)"
+  wash-blue: "rgba(147, 197, 253, 0.55)"
   wash-sky: "rgba(125, 211, 252, 0.55)"
   wash-mint: "rgba(153, 246, 228, 0.5)"
-  wash-violet-dark: "rgba(124, 58, 237, 0.36)"
+  wash-blue-dark: "rgba(37, 99, 235, 0.3)"
   wash-sky-dark: "rgba(14, 116, 144, 0.32)"
   wash-mint-dark: "rgba(13, 148, 136, 0.24)"
   ink: "#141a2e"
@@ -162,9 +162,9 @@ components:
 
 **Creative North Star: "The Frosted Ledger"**
 
-A single reading column of frosted glass panes floats over a slow, soft color field. The glass is structural, not decorative: it separates layers (the sticky nav over scrolling content, ledger panes over the field) and every pane holds text meant to be skimmed. The field is three large, low-saturation washes (violet, sky, mint) that drift over 48 seconds; the panes blur and saturate whatever passes beneath them.
+A single reading column of frosted glass panes floats over a slow, soft color field. The glass is structural, not decorative: it separates layers (the sticky nav over scrolling content, ledger panes over the field) and every pane holds text meant to be skimmed. The field is three large, low-saturation washes (blue, sky, mint) that drift over 48 seconds; the panes blur and saturate whatever passes beneath them.
 
-Density is calm and editorial. Content is organised as ledgers: rows with a fixed dates column on the left and role, company and detail on the right, separated by hairline rules. One grotesk carries every role, with weight and tracking doing the hierarchy work. Violet is the only hue in the interface itself; it marks links, the primary action and the list markers.
+Density is calm and editorial. Content is organised as ledgers: rows with a fixed dates column on the left and role, company and detail on the right, separated by hairline rules. One grotesk carries every role, with weight and tracking doing the hierarchy work. Blue is the only hue in the interface itself; it marks links, the primary action and the list markers.
 
 Both themes are first-class. Light is milky white glass over a pale cool field; dark is smoked glass over deep ink with the same washes dimmed. The theme follows `prefers-color-scheme` unless the visitor picks one with the nav toggle, which persists the choice.
 
@@ -173,26 +173,26 @@ Both themes are first-class. Light is milky white glass over a pale cool field; 
 - A fixed, slowly drifting radial-wash field behind everything; never a flat background.
 - Ledger rows: 188px dates column, tabular numerals, hairline rules between rows.
 - One typeface (Schibsted Grotesk, self-hosted, variable 400 to 900).
-- One accent hue (violet), inverted per theme.
+- One accent hue (blue), inverted per theme.
 - A pointer-following specular highlight on panes; field drift and highlight both off under reduced motion.
 
 ## Colors
 
-A cool neutral world with one violet voice, mirrored across a light and a dark theme.
+A cool neutral world with one blue voice, mirrored across a light and a dark theme.
 
 ### Primary
-- **Ledger Violet** (accent / accent-dark): links, the primary button fill, the outline button tint, focus rings, selection tint and list markers. Deep violet on light, pale lavender on dark, with its paired button-text color (accent-ink / accent-ink-dark).
+- **Ledger Blue** (accent / accent-dark): links, the primary button fill, the outline button tint, focus rings, selection tint and list markers. Deep cobalt on light, pale blue on dark, with its paired button-text color (accent-ink / accent-ink-dark).
 
 ### Neutral
 - **Cool Paper Field** (field) and **Deep Ink Field** (field-dark): the page ground under the washes; also the `theme-color` per theme.
-- **Field Washes** (wash-violet, wash-sky, wash-mint and their dark counterparts): large radial gradients on the fixed field layer only. A fourth wash reuses violet at 55% strength.
+- **Field Washes** (wash-blue, wash-sky, wash-mint and their dark counterparts): large radial gradients on the fixed field layer only. A fourth wash reuses blue at 55% strength.
 - **Ink ramp** (ink, ink-2, ink-3 and dark counterparts): ink for headings and names; ink-2 for body copy, bullets, dates and nav links; ink-3 for meta lines, locations, labels and the footer.
 - **Glass** (glass, glass-strong, glass-edge, glass-line): pane fill, the denser nav and no-backdrop-filter fallback fill, the bright inset top edge, and the 1px pane border.
 - **Rule** (rule): 1px hairlines between ledger rows and above contact items.
 - **Chip** (chip): tag fill and the hover fill for nav links and the icon button.
 
 ### Named Rules
-**The One Voice Rule.** Violet is the only interface hue. The washes are atmosphere on the field layer; they never color text, borders or controls.
+**The One Voice Rule.** Blue is the only interface hue. The washes are atmosphere on the field layer; they never color text, borders or controls.
 
 **The Paired Theme Rule.** Every color token has a light and a dark value, defined once on `:root`, again under `[data-theme="dark"]`, and again under `prefers-color-scheme: dark` for `:root:not([data-theme="light"])`. A new token ships in all three blocks or not at all.
 
@@ -250,8 +250,8 @@ Soft, generous rounding that tightens as elements get smaller: panes 20px (18px 
 
 ### Buttons
 - **Shape:** gently rounded (12px), minimum 40px tall, 8px / 16px padding, label weight 600 with an optional 16px leading line icon.
-- **Primary:** violet fill with accent-ink text and the primary button shadow; lifts 1px on hover. Used for the resume action.
-- **Outline:** violet text on a 9% violet tint with a 42% violet 1px border; tint rises to 15% on hover. Used for the nav resume link.
+- **Primary:** blue fill with accent-ink text and the primary button shadow; lifts 1px on hover. Used for the resume action.
+- **Outline:** blue text on a 9% blue tint with a 42% blue 1px border; tint rises to 15% on hover. Used for the nav resume link.
 - **Ghost:** a small glass pane (glass fill, glass-line border, inset glass-edge, 14px blur) with ink text; goes to glass-strong and lifts 1px on hover. Used for secondary profile and email links.
 - **Transitions:** transform on `cubic-bezier(0.16, 1, 0.3, 1)` at 200ms; motion and lift removed under reduced motion.
 
@@ -271,7 +271,7 @@ Soft, generous rounding that tightens as elements get smaller: panes 20px (18px 
 - **Theme toggle:** 38px transparent icon button with an 18px moon or sun line icon.
 
 ### Ledger Row (signature)
-The defining pattern for experience, open source, projects and leadership: dates column (tabular, ink-2, location beneath in ink-3), then a title with a lighter organisation, a meta line in ink-3, violet-tinted bullet markers, optional tags and a row of inline arrow links. Rows inside one pane are divided by 1px rules.
+The defining pattern for experience, open source, projects and leadership: dates column (tabular, ink-2, location beneath in ink-3), then a title with a lighter organisation, a meta line in ink-3, blue-tinted bullet markers, optional tags and a row of inline arrow links. Rows inside one pane are divided by 1px rules.
 
 ### Links
 Accent colored, 1px underline offset 3px, thickening to 2px on hover. Action-style links (row links, contact values) drop the underline at rest and show it on hover. Focus is a 2px accent outline at 3px offset with 8px radius.
@@ -291,3 +291,12 @@ Accent colored, 1px underline offset 3px, thickening to 2px on hover. Action-sty
 - **Don't** frost decorative stickers or badges; glass separates layers.
 - **Don't** use hard or offset-block shadows; depth comes from blur, the inset edge and the soft pane shadow.
 - **Don't** replace the ledger with a grid of same-size project cards or a full-height hero.
+
+## Revision 2026-12-10: performance and accent
+
+The owner found the site laggy and did not want purple. These rules override the earlier sections:
+
+- The accent is cobalt blue (`#1d4ed8` light, `#93c5fd` dark). The washes are blue, mint and sky.
+- The field is static: no drift animation.
+- Only the sticky nav uses `backdrop-filter` (blur 12px). Content panes use a denser translucent fill (`--glass` 0.64 light, 0.68 dark) with no backdrop blur. A live blur on a dozen large panes re-rendered on every scroll frame.
+- The pointer-following specular highlight is gone, along with its script and the `--spec` token.
