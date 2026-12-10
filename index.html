@@ -456,6 +456,44 @@
         font-weight: 400;
       }
 
+      .has-logo {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        column-gap: 14px;
+        align-content: start;
+      }
+
+      .has-logo > :not(.logo) {
+        grid-column: 2;
+      }
+
+      .has-logo > .logo {
+        grid-row: 1 / span 2;
+        align-self: start;
+        margin-top: 2px;
+      }
+
+      .logo {
+        display: block;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #ffffff;
+        border: 1px solid var(--glass-line);
+      }
+
+      .logo-pad {
+        padding: 5px;
+        object-fit: contain;
+      }
+
+      .school {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
       .row h3 {
         margin: 0;
         font-size: 1.1875rem;
@@ -660,6 +698,9 @@
       }
 
       @media (max-width: 640px) {
+        .has-logo > :not(.logo):not(h3):not(.meta) {
+          grid-column: 1 / -1;
+        }
         :root {
           --radius: 18px;
         }
@@ -798,7 +839,8 @@
         <div class="glass ledger">
           <article class="row">
             <p class="when">Sep 2026 – Dec 2026<span>Sunnyvale, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo logo-pad" src="logos/amazon.svg" alt="" width="40" height="40" decoding="async" />
               <h3>Software Development Engineer Intern <span class="org">· Amazon Lab126</span></h3>
               <p class="meta">Fire TV · Python, Perfetto SQL, AOSP, Android, Linux, AWS Bedrock</p>
               <ul>
@@ -823,7 +865,8 @@
 
           <article class="row">
             <p class="when">Jun 2026 – Sep 2026<span>San Diego, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/kyocera.png" alt="" width="40" height="40" decoding="async" />
               <h3>Software Engineering Intern <span class="org">· Kyocera International, Inc.</span></h3>
               <p class="meta">
                 Manufacturing digitalization, MES traceability &amp; barcode automation · Django,
@@ -856,7 +899,8 @@
 
           <article class="row">
             <p class="when">Apr 2026 – Jun 2026<span>San Diego, CA (Remote)</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/automatiqgpt.png" alt="" width="40" height="40" decoding="async" />
               <h3>Full-Stack Software Engineering Intern <span class="org">· AutomatiqGPT.ai</span></h3>
               <p class="meta">Node.js, Express, React, Supabase, Anthropic/OpenAI API</p>
               <ul>
@@ -879,7 +923,8 @@
 
           <article class="row">
             <p class="when">May 2025 – Feb 2026<span>La Jolla, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo logo-pad" src="logos/ucsd.png" alt="" width="40" height="40" decoding="async" />
               <h3>Undergraduate Researcher <span class="org">· UCSD Chiba Lab</span></h3>
               <p class="meta">Python, pandas, data pipelines, EDA</p>
               <ul>
@@ -894,7 +939,8 @@
 
           <article class="row">
             <p class="when">Jun 2022 – Aug 2022<span>Newport Beach, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/stradling.png" alt="" width="40" height="40" decoding="async" />
               <h3>Summer Intern <span class="org">· Stradling Law</span></h3>
               <p class="meta">Excel, hardware/software support, SQL</p>
               <ul>
@@ -915,7 +961,8 @@
         <div class="glass ledger">
           <article class="row">
             <p class="when">Dec 2026<span>TypeScript</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/taskdesk.png" alt="" width="40" height="40" decoding="async" />
               <h3>Reminder scheduling fix <span class="org">· Taskdesk</span></h3>
               <p class="meta">Open-source app that runs AI coding agents in the background</p>
               <ul>
@@ -946,7 +993,8 @@
         </div>
         <div class="glass ledger">
           <article class="row lead">
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/vsa.png" alt="" width="40" height="40" decoding="async" />
               <h3>VSA at UCSD Website <span class="org">· Full-stack web platform</span></h3>
               <p class="meta">May 2025 · 600+ members</p>
               <p class="desc">
@@ -1066,7 +1114,8 @@
         <div class="glass ledger">
           <article class="row">
             <p class="when">May 2026 – Present<span>La Jolla, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/vsa.png" alt="" width="40" height="40" decoding="async" />
               <h3>Co-President <span class="org">· Vietnamese Student Association at UCSD</span></h3>
               <ul>
                 <li>
@@ -1079,7 +1128,8 @@
           </article>
           <article class="row">
             <p class="when">Apr 2026 – Present<span>La Jolla, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/tritonwebdev.png" alt="" width="40" height="40" decoding="async" />
               <h3>Developer <span class="org">· Triton Web Developers</span></h3>
               <ul>
                 <li>
@@ -1091,7 +1141,8 @@
           </article>
           <article class="row">
             <p class="when">Sep 2025 – May 2026<span>La Jolla, CA</span></p>
-            <div>
+            <div class="has-logo">
+              <img class="logo" src="logos/acm-ai.png" alt="" width="40" height="40" decoding="async" />
               <h3>Social Lead <span class="org">· Association for Computing Machinery AI</span></h3>
               <ul>
                 <li>Hosted and coordinated AI-focused community events drawing 100+ students per quarter.</li>
@@ -1108,7 +1159,7 @@
         <div class="split">
           <div class="glass pad">
             <h3>Education</h3>
-            <p><strong>University of California, San Diego</strong></p>
+            <p class="school"><img class="logo logo-pad" src="logos/ucsd.png" alt="" width="40" height="40" decoding="async" /><strong>University of California, San Diego</strong></p>
             <p>B.S. Mathematics-Computer Science · Sep 2023 – Jun 2027</p>
             <p>
               <strong>Relevant courses:</strong> Software Engineering, Advanced Data Structures,
