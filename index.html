@@ -117,15 +117,15 @@
                 Fantasy Intel — Fantasy Football Analytics
               </h4>
               <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
-                >2026</span
+                >Oct 2026</span
               >
             </div>
             <p class="text-sm mt-3 text-gray-700">
-              Full-stack fantasy football research platform with player
-              research, matchup analysis, waiver, start/sit and trade tools.
-              Forecasts account for usage, injuries, teammates and defensive
-              matchups, and an evaluation workflow scores recorded pregame
-              projections against actual results and ESPN baselines.
+              Football analytics platform with per-position ridge regression
+              projections trained on 2019–2026 nflverse data (walk-forward
+              validation, bootstrap 95% CIs), a logistic availability model
+              that cut held-out MAE 7–36% by position, and a weekly
+              retraining cycle benchmarked against ESPN's projections.
             </p>
             <div class="mt-3 flex flex-wrap gap-2">
               <span
@@ -134,7 +134,7 @@
               >
               <span
                 class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
-                >TypeScript</span
+                >NumPy</span
               >
               <span
                 class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
@@ -356,13 +356,20 @@
                 >Sep 2026 – Dec 2026 · Sunnyvale, CA</span
               >
             </div>
-            <p class="text-sm text-gray-500 mt-0.5">Fire TV</p>
+            <p class="text-sm text-gray-500 mt-0.5">
+              Fire TV · Python, Perfetto SQL, AOSP, Android, Linux, AWS Bedrock
+            </p>
             <ul
               class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
             >
               <li>
-                Software engineering on the Fire TV team in a large-scale
-                consumer product environment; project details are internal.
+                Engineered ArgusLens, a Python framework that automates Perfetto trace analysis on Fire TV, deciding whether app launch, UI scrolling and video playback performance regressed or only varied, and pinpointing the cause in the trace.
+              </li>
+              <li>
+                Developed app-agnostic Perfetto SQL latency KPIs on the Perfetto standard library, validated on the test app and the production Fire TV launcher, with checks that reject incomplete traces and name the missing data sources.
+              </li>
+              <li>
+                Built a deterministic attribution engine that splits regression time across thread states, Binder IPC, lock contention and GC, plus a Strands agent on AWS Bedrock, restricted to saved queries, that posts trace-backed root-cause reports to Jira.
               </li>
             </ul>
           </div>
@@ -377,24 +384,23 @@
               >
             </div>
             <p class="text-sm text-gray-500 mt-0.5">
-              Manufacturing systems / MES traceability · Django/DRF, Celery,
-              Redis, SQL Server, Docker, Azure
+              Manufacturing digitalization, MES traceability &amp; barcode
+              automation · Django, Celery, Redis, MSSQL, Docker, Azure
             </p>
             <ul
               class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
             >
               <li>
-                Built a barcode scan capture pipeline for cleanroom
-                manufacturing: parse, validate, deduplicate, persist and audit.
+                Developed a Django-based MES traceability pilot for a flip chip cleanroom process, with a ScanEvent model connecting 2D barcode reads to production units, work orders, stations, validation status and audit history.
               </li>
               <li>
-                Developed a hardware-independent scanner simulator and automated
-                validation workflows, including 30,000+ stress-test runs and 518
-                passing tests.
+                Implemented a Python scan ingestion pipeline for conveyor-mounted Keyence scanners: Data Matrix parsing, 5-state validation, duplicate detection and durable raw-scan retention to SQLite (dev) and MSSQL (prod).
               </li>
               <li>
-                Worked with physical scanner integration, operational
-                dashboards, and Azure Blob Storage.
+                Containerized the stack with Docker Compose, Celery/Redis workers and an Azure Blob Storage data layer, enabling hardware-independent development and end-to-end pipeline validation.
+              </li>
+              <li>
+                Shipped operator and QA tools: a live scan dashboard, lot review with recount-aware count checks and CSV export, a versioned lot barcode API, and a seeded simulator for testing without hardware.
               </li>
             </ul>
           </div>
@@ -402,10 +408,10 @@
           <div class="border-l-2 border-neutral-200 pl-5">
             <div class="flex flex-wrap justify-between items-baseline gap-2">
               <h4 class="font-semibold">
-                Software Engineering Intern — AutomatiqGPT.ai
+                Full-Stack Software Engineering Intern — AutomatiqGPT.ai
               </h4>
               <span class="text-sm text-gray-500"
-                >Apr 2026 – Jun 2026 · San Diego, CA</span
+                >Apr 2026 – Jun 2026 · San Diego, CA (Remote)</span
               >
             </div>
             <p class="text-sm text-gray-500 mt-0.5">
@@ -417,7 +423,8 @@
               <li>
                 Designed and shipped an in-memory agent registry that merged
                 static bot definitions with Supabase metadata across about 153
-                production bots.
+                production bots, enabling live bot updates without server
+                restarts.
               </li>
               <li>
                 Built provider routing for Claude through the Anthropic SDK
