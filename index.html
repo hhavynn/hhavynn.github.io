@@ -8,667 +8,1263 @@
       name="description"
       content="Math-CS @ UCSD, SDE Intern at Amazon Lab126 — full-stack developer, projects, open source, resume, contact."
     />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eef0f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0e1a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.ico" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="preload"
+      href="fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <style>
+      @font-face {
+        font-family: "Schibsted Grotesk";
+        font-style: normal;
+        font-weight: 400 900;
+        font-display: swap;
+        src: url("fonts/schibsted-grotesk-latin.woff2") format("woff2");
+      }
+
+      :root {
+        --field: #eef0f7;
+        --wash-1: rgba(167, 139, 250, 0.6);
+        --wash-2: rgba(125, 211, 252, 0.55);
+        --wash-3: rgba(153, 246, 228, 0.5);
+        --ink: #141a2e;
+        --ink-2: #474e66;
+        --ink-3: #5d6480;
+        --accent: #6d28d9;
+        --accent-ink: #ffffff;
+        --glass: rgba(255, 255, 255, 0.52);
+        --glass-strong: rgba(255, 255, 255, 0.74);
+        --glass-edge: rgba(255, 255, 255, 0.9);
+        --glass-line: rgba(20, 26, 46, 0.13);
+        --rule: rgba(20, 26, 46, 0.1);
+        --shadow: 0 1px 2px rgba(20, 26, 46, 0.05), 0 12px 32px -12px rgba(40, 30, 90, 0.18);
+        --spec: rgba(255, 255, 255, 0.55);
+        --chip: rgba(20, 26, 46, 0.05);
+        --radius: 20px;
+        color-scheme: light;
+      }
+
+      :root[data-theme="dark"] {
+        --field: #0b0e1a;
+        --wash-1: rgba(124, 58, 237, 0.36);
+        --wash-2: rgba(14, 116, 144, 0.32);
+        --wash-3: rgba(13, 148, 136, 0.24);
+        --ink: #e8eaf3;
+        --ink-2: #b2b8cc;
+        --ink-3: #9aa1b9;
+        --accent: #c4b5fd;
+        --accent-ink: #1a1033;
+        --glass: rgba(22, 26, 44, 0.56);
+        --glass-strong: rgba(22, 26, 44, 0.74);
+        --glass-edge: rgba(255, 255, 255, 0.1);
+        --glass-line: rgba(255, 255, 255, 0.07);
+        --rule: rgba(255, 255, 255, 0.08);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+        --spec: rgba(255, 255, 255, 0.07);
+        --chip: rgba(255, 255, 255, 0.06);
+        color-scheme: dark;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --field: #0b0e1a;
+          --wash-1: rgba(124, 58, 237, 0.36);
+          --wash-2: rgba(14, 116, 144, 0.32);
+          --wash-3: rgba(13, 148, 136, 0.24);
+          --ink: #e8eaf3;
+          --ink-2: #b2b8cc;
+          --ink-3: #9aa1b9;
+          --accent: #c4b5fd;
+          --accent-ink: #1a1033;
+          --glass: rgba(22, 26, 44, 0.56);
+          --glass-strong: rgba(22, 26, 44, 0.74);
+          --glass-edge: rgba(255, 255, 255, 0.1);
+          --glass-line: rgba(255, 255, 255, 0.07);
+          --rule: rgba(255, 255, 255, 0.08);
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+          --spec: rgba(255, 255, 255, 0.07);
+          --chip: rgba(255, 255, 255, 0.06);
+          color-scheme: dark;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 96px;
+        scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent;
+        accent-color: var(--accent);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--field);
+        color: var(--ink);
+        font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* The color field the glass sits on */
+      .field {
+        position: fixed;
+        inset: -10vmax;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(40vmax 32vmax at 16% 14%, var(--wash-1), transparent 70%),
+          radial-gradient(36vmax 32vmax at 90% 36%, var(--wash-2), transparent 70%),
+          radial-gradient(42vmax 34vmax at 40% 96%, var(--wash-3), transparent 70%),
+          radial-gradient(30vmax 26vmax at 58% 58%, color-mix(in srgb, var(--wash-1) 55%, transparent), transparent 70%);
+        animation: drift 48s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift {
+        from {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        to {
+          transform: translate3d(-3vmax, 2vmax, 0) scale(1.06);
+        }
+      }
+
+      ::selection {
+        background: color-mix(in srgb, var(--accent) 28%, transparent);
+        color: var(--ink);
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+
+      .wrap {
+        width: min(1080px, 100% - 32px);
+        margin-inline: auto;
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -48px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        z-index: 20;
+      }
+
+      .skip:focus {
+        top: 12px;
+      }
+
+      /* Glass */
+      .glass {
+        position: relative;
+        background: var(--glass);
+        border: 1px solid var(--glass-line);
+        border-radius: var(--radius);
+        box-shadow:
+          inset 0 1px 0 var(--glass-edge),
+          var(--shadow);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        backdrop-filter: blur(22px) saturate(150%);
+        isolation: isolate;
+      }
+
+      @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass {
+          background: var(--glass-strong);
+        }
+      }
+
+      .glass.spec::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 0%),
+          var(--spec),
+          transparent 60%
+        );
+      }
+
+      .glass.spec.lit::before {
+        opacity: 1;
+      }
+
+      /* Nav */
+      .nav {
+        position: sticky;
+        top: 12px;
+        z-index: 10;
+        margin-top: 12px;
+      }
+
+      .nav .glass {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 8px 8px 18px;
+        border-radius: 16px;
+        background: var(--glass-strong);
+      }
+
+      .brand {
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 4px;
+        margin: 0 auto;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 10px;
+        color: var(--ink-2);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 200ms, color 200ms;
+      }
+
+      .nav-links a:hover {
+        background: var(--chip);
+        color: var(--ink);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+      }
+
+      .icon-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 11px;
+        background: transparent;
+        color: var(--ink-2);
+        cursor: pointer;
+        transition: background-color 200ms, color 200ms;
+      }
+
+      .icon-btn:hover {
+        background: var(--chip);
+        color: var(--ink);
+      }
+
+      .icon-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .theme-dark-icon {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-dark-icon {
+        display: block;
+      }
+
+      :root[data-theme="dark"] .theme-light-icon {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-dark-icon {
+          display: block;
+        }
+        :root:not([data-theme="light"]) .theme-light-icon {
+          display: none;
+        }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        font: inherit;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 200ms,
+          box-shadow 200ms;
+      }
+
+      .btn svg {
+        width: 16px;
+        height: 16px;
+        flex: none;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        box-shadow: 0 1px 2px rgba(15, 18, 34, 0.18), 0 4px 10px -4px rgba(15, 18, 34, 0.28);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 1px 2px rgba(15, 18, 34, 0.2), 0 8px 16px -6px rgba(15, 18, 34, 0.32);
+      }
+
+      .btn-outline {
+        background: color-mix(in srgb, var(--accent) 9%, transparent);
+        color: var(--accent);
+        border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      }
+
+      .btn-outline:hover {
+        background: color-mix(in srgb, var(--accent) 15%, transparent);
+      }
+
+      .btn-ghost {
+        background: var(--glass);
+        color: var(--ink);
+        border: 1px solid var(--glass-line);
+        box-shadow: inset 0 1px 0 var(--glass-edge);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+      }
+
+      .btn-ghost:hover {
+        background: var(--glass-strong);
+        transform: translateY(-1px);
+      }
+
+      /* Intro */
+      .intro {
+        padding: clamp(48px, 9vh, 88px) 0 0;
+      }
+
+      .intro h1 {
+        margin: 0;
+        font-size: clamp(2.75rem, 7vw, 4.75rem);
+        font-weight: 750;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      .role {
+        margin: 18px 0 0;
+        font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+        font-weight: 600;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .role .nw {
+        font-style: normal;
+        white-space: nowrap;
+      }
+
+      .role b {
+        font-weight: inherit;
+        white-space: nowrap;
+      }
+
+      .role span {
+        color: var(--ink-3);
+        font-weight: 400;
+        margin-inline: 0.35em;
+      }
+
+      .lede {
+        max-width: 62ch;
+        margin: 14px 0 0;
+        color: var(--ink-2);
+        font-size: 1.0625rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      /* Sections */
+      section {
+        margin-top: clamp(40px, 6vw, 72px);
+      }
+
+      .intro + section {
+        margin-top: clamp(40px, 6vh, 56px);
+      }
+
+      .section-head {
+        margin: 0 4px 14px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      /* Ledger rows */
+      .ledger {
+        padding: 6px 32px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 188px minmax(0, 1fr);
+        gap: 8px 32px;
+        padding: clamp(20px, 2.6vw, 28px) 0;
+      }
+
+      .row + .row {
+        border-top: 1px solid var(--rule);
+      }
+
+      .when {
+        margin: 0;
+        padding-top: 3px;
+        color: var(--ink-2);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.45;
+      }
+
+      .when span {
+        font-variant-numeric: normal;
+        display: block;
+        margin-top: 2px;
+        color: var(--ink-3);
+        font-weight: 400;
+      }
+
+      .row h3 {
+        margin: 0;
+        font-size: 1.1875rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        line-height: 1.35;
+      }
+
+      .row h3 .org {
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      .meta {
+        margin: 4px 0 0;
+        color: var(--ink-3);
+        font-size: 0.9375rem;
+      }
+
+      .row ul:not(.tags) {
+        margin: 12px 0 0;
+        padding-left: 1.1em;
+        max-width: 72ch;
+        color: var(--ink-2);
+      }
+
+      .row ul:not(.tags) li + li {
+        margin-top: 6px;
+      }
+
+      .row li::marker {
+        color: color-mix(in srgb, var(--accent) 70%, var(--ink-3));
+      }
+
+      .row p.desc {
+        margin: 10px 0 0;
+        max-width: 72ch;
+        color: var(--ink-2);
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tags li {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--chip);
+        color: var(--ink-2);
+        font-size: 0.8125rem;
+        font-weight: 500;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        margin-top: 14px;
+      }
+
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .links a:hover {
+        text-decoration: underline;
+      }
+
+      .links svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .row.lead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .stack {
+        margin-top: 12px;
+      }
+
+      /* About */
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: 16px;
+      }
+
+      .pad {
+        padding: 32px;
+      }
+
+      .pad h3 {
+        margin: 0 0 12px;
+        font-size: 1.1875rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .pad p {
+        margin: 0;
+        color: var(--ink-2);
+      }
+
+      .pad p + p {
+        margin-top: 10px;
+      }
+
+      .pad strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .skills {
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .skills dt {
+        font-weight: 600;
+        font-size: 0.9375rem;
+      }
+
+      .skills dd {
+        margin: 2px 0 0;
+        color: var(--ink-2);
+      }
+
+      /* Contact */
+      .contact {
+        padding: 48px;
+      }
+
+      .contact h2 {
+        font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+      }
+
+      .contact > p {
+        margin: 10px 0 0;
+        color: var(--ink-2);
+        max-width: 56ch;
+      }
+
+      .contact-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 32px;
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .contact-list li {
+        display: flex;
+        flex-direction: column;
+        padding-top: 12px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .contact-list span {
+        color: var(--ink-3);
+        font-size: 0.875rem;
+      }
+
+      .contact-list a {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+
+      .contact-list a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        padding: 40px 0 48px;
+        color: var(--ink-3);
+        font-size: 0.875rem;
+        text-align: center;
+      }
+
+      @media (max-width: 860px) {
+        .nav-links {
+          display: none;
+        }
+        .split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        :root {
+          --radius: 18px;
+        }
+        .nav .glass {
+          padding-left: 14px;
+        }
+        .ledger {
+          padding: 4px 20px;
+        }
+        .pad {
+          padding: 22px 20px;
+        }
+        .contact {
+          padding: 28px 20px;
+        }
+        .role b {
+          display: block;
+          white-space: normal;
+        }
+        .role span {
+          display: none;
+        }
+        .nav .btn {
+          padding-inline: 12px;
+        }
+        .intro .actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .intro .actions .btn {
+          justify-content: center;
+        }
+        .row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        .when span {
+          display: inline;
+          margin: 0;
+        }
+        .when span::before {
+          content: "·";
+          margin: 0 0.4em;
+        }
+        .contact-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .field {
+          animation: none;
+        }
+        .glass.spec::before {
+          display: none;
+        }
+        .btn,
+        .btn:hover {
+          transition: none;
+          transform: none;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-neutral-50 text-neutral-900">
-    <header
-      class="max-w-5xl mx-auto px-4 py-8 flex items-center justify-between"
-    >
-      <h1 class="text-xl font-semibold">Havyn Nguyen</h1>
-      <nav class="space-x-4 text-sm">
-        <a href="#projects" class="hover:underline">Projects</a>
-        <a href="#open-source" class="hover:underline">Open Source</a>
-        <a href="#experience" class="hover:underline">Experience</a>
-        <a href="#about" class="hover:underline">About</a>
-        <a href="#contact" class="hover:underline">Contact</a>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="field" aria-hidden="true"></div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 11 11 5M6 5h5v5" />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5L9.5 1.75Z" />
+        <path d="M9.5 1.75V5h3.25M5.75 8.25h4.5M5.75 11h3" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5" />
+        <path d="m2.25 4 5.75 4.5L13.75 4" />
+      </symbol>
+    </svg>
+
+    <header class="nav wrap">
+      <nav class="glass" aria-label="Main">
+        <a class="brand" href="#top">Havyn Nguyen</a>
+        <ul class="nav-links">
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#open-source">Open Source</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" type="button" id="theme" aria-label="Switch to dark theme">
+            <svg class="theme-light-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M16.5 12.2A6.75 6.75 0 0 1 7.8 3.5a6.75 6.75 0 1 0 8.7 8.7Z" />
+            </svg>
+            <svg class="theme-dark-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5" />
+              <path d="M10 1.75v1.5M10 16.75v1.5M1.75 10h1.5M16.75 10h1.5M4.17 4.17l1.06 1.06M14.77 14.77l1.06 1.06M4.17 15.83l1.06-1.06M14.77 5.23l1.06-1.06" />
+            </svg>
+          </button>
+          <a class="btn btn-outline" href="Havyn Nguyen Resume.pdf">
+            <svg aria-hidden="true"><use href="#i-doc" /></svg>Resume
+          </a>
+        </div>
       </nav>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4">
-      <!-- Hero -->
-      <section class="py-16">
-        <h2 class="text-4xl font-bold">Hi, I'm Havyn</h2>
-        <p class="mt-4 max-w-2xl text-neutral-700">
-          B.S. Mathematics-Computer Science student at UC San Diego and
-          Software Development Engineer Intern at Amazon Lab126 (Fire TV, Fall
-          2026). I build full-stack products, backend services, data
-          pipelines, and developer tools. I enjoy turning messy workflows into reliable software, from
-          AI-enabled bot infrastructure and REST APIs to production dashboards,
-          Chrome extensions, and campus platforms used by hundreds of members.
+    <main id="main" class="wrap">
+      <div class="intro" id="top">
+        <h1>Havyn Nguyen</h1>
+        <p class="role">
+          <b><i class="nw">Mathematics-Computer Science,</i> UC San Diego</b><span aria-hidden="true">·</span><b>SDE Intern, Amazon Lab126</b>
         </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            class="px-4 py-2 rounded-lg bg-black text-white text-sm"
-            href="Havyn Nguyen Resume.pdf"
-            >Resume</a
-          >
-          <a
-            class="px-4 py-2 rounded-lg border text-sm"
-            href="https://github.com/hhavynn"
-            target="_blank"
-            >GitHub</a
-          >
-          <a
-            class="px-4 py-2 rounded-lg border text-sm"
-            href="https://linkedin.com/in/havynnguyen"
-            target="_blank"
-            >LinkedIn</a
-          >
+        <p class="lede">
+          I build full-stack products, backend services, data pipelines, and developer tools. I
+          enjoy turning messy workflows into reliable software, from AI-enabled bot infrastructure
+          and REST APIs to production dashboards, Chrome extensions, and campus platforms used by
+          hundreds of members.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="Havyn Nguyen Resume.pdf">
+            <svg aria-hidden="true"><use href="#i-doc" /></svg>View resume
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/hhavynn" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/havynnguyen" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:havynnguyen9@gmail.com">
+            <svg aria-hidden="true"><use href="#i-mail" /></svg>Email
+          </a>
         </div>
-      </section>
+      </div>
 
-      <!-- Projects -->
-      <section id="projects" class="py-12">
-        <h3 class="text-2xl font-semibold">Projects</h3>
-        <div class="mt-6 grid sm:grid-cols-1 lg:grid-cols-2 gap-6">
-          <article class="p-6 rounded-lg border bg-white shadow-sm">
-            <div class="flex justify-between items-start">
-              <h4 class="font-semibold text-lg">
-                VSA at UCSD Website — Full-Stack Web Platform
-              </h4>
-              <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
-                >May 2025</span
-              >
-            </div>
-            <p class="text-sm mt-3 text-gray-700">
-              Built a production React/TypeScript + Supabase platform for 600+
-              VSA members, supporting public pages and admin workflows for
-              events, attendance, points, content management, yearly
-              leaderboards, and house standings.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span
-                class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded"
-                >React</span
-              >
-              <span
-                class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded"
-                >TypeScript</span
-              >
-              <span
-                class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded"
-                >PostgreSQL</span
-              >
-              <span
-                class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded"
-                >Supabase</span
-              >
-            </div>
-            <div class="mt-4 flex gap-3">
-              <a
-                class="text-sm underline text-blue-600"
-                href="https://vsaatucsd.com/"
-                target="_blank"
-                >Live Demo →</a
-              >
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn/vsa-website"
-                target="_blank"
-                >Code →</a
-              >
-            </div>
-          </article>
-
-          <article class="p-6 rounded-lg border bg-white shadow-sm">
-            <div class="flex justify-between items-start">
-              <h4 class="font-semibold text-lg">
-                Fantasy Intel — Fantasy Football Analytics
-              </h4>
-              <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
-                >Oct 2026</span
-              >
-            </div>
-            <p class="text-sm mt-3 text-gray-700">
-              Football analytics platform with per-position ridge regression
-              projections trained on 2019–2026 nflverse data (walk-forward
-              validation, bootstrap 95% CIs), a logistic availability model
-              that cut held-out MAE 7–36% by position, and a weekly
-              retraining cycle benchmarked against ESPN's projections.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span
-                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
-                >Next.js</span
-              >
-              <span
-                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
-                >NumPy</span
-              >
-              <span
-                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
-                >FastAPI</span
-              >
-              <span
-                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
-                >Python</span
-              >
-              <span
-                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
-                >DuckDB</span
-              >
-            </div>
-            <div class="mt-4">
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn/fantasy"
-                target="_blank"
-                >Code →</a
-              >
-            </div>
-          </article>
-
-          <article class="p-6 rounded-lg border bg-white shadow-sm">
-            <div class="flex justify-between items-start">
-              <h4 class="font-semibold text-lg">Triton Fetch</h4>
-              <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
-                >Apr 2026</span
-              >
-            </div>
-            <p class="text-sm mt-3 text-gray-700">
-              Chrome MV3 extension that captures authorized UCSD lecture HLS
-              and transcript resources, extracts Canvas/Kaltura metadata, and
-              sends downloads to a Python native messaging host powered by
-              yt-dlp.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded"
-                >JavaScript</span
-              >
-              <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded"
-                >Python</span
-              >
-              <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded"
-                >Chrome APIs</span
-              >
-              <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded"
-                >yt-dlp</span
-              >
-            </div>
-            <div class="mt-4">
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn/ucsd-podcast-downloader"
-                target="_blank"
-                >Code →</a
-              >
-            </div>
-          </article>
-
-          <article class="p-6 rounded-lg border bg-white shadow-sm">
-            <div class="flex justify-between items-start">
-              <h4 class="font-semibold text-lg">
-                Matcha Scout — AI Matcha Recommender
-              </h4>
-              <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
-                >Jun 2026</span
-              >
-            </div>
-            <p class="text-sm mt-3 text-gray-700">
-              AI-powered recommendation app that converts drink reviews into
-              structured taste profiles and ranks matcha drinks by strength,
-              sweetness, creaminess, earthiness, and bitterness preferences.
-              Deployed with a Next.js frontend and FastAPI backend on Vercel, with
-              PostgreSQL for data.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span
-                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded"
-                >Next.js</span
-              >
-              <span
-                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded"
-                >FastAPI</span
-              >
-              <span
-                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded"
-                >PostgreSQL</span
-              >
-              <span
-                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded"
-                >Vercel</span
-              >
-              <span
-                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded"
-                >Docker</span
-              >
-            </div>
-            <div class="mt-4">
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn/matcha-scout"
-                target="_blank"
-                >Code →</a
-              >
-            </div>
-          </article>
-
-          <article class="p-6 rounded-lg border bg-white shadow-sm">
-            <div class="flex justify-between items-start">
-              <h4 class="font-semibold text-lg">Study Sessions API</h4>
-              <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
-                >Mar 2026</span
-              >
-            </div>
-            <p class="text-sm mt-3 text-gray-700">
-              Express + PostgreSQL REST API for tracking study sessions with
-              full CRUD, course/date filtering, Docker Compose health checks,
-              and a CI gate that builds the Docker image after Jest + Supertest
-              integration tests pass.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span
-                class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded"
-                >Node.js / Express</span
-              >
-              <span
-                class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded"
-                >PostgreSQL</span
-              >
-              <span
-                class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded"
-                >Docker</span
-              >
-              <span
-                class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded"
-                >GitHub Actions</span
-              >
-              <span
-                class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded"
-                >Jest</span
-              >
-            </div>
-            <div class="mt-4">
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn"
-                target="_blank"
-                >Code →</a
-              >
-            </div>
-          </article>
+      <section id="experience" aria-labelledby="experience-h">
+        <div class="section-head">
+          <h2 id="experience-h">Experience</h2>
         </div>
-      </section>
-
-      <!-- Open Source -->
-      <section id="open-source" class="py-12">
-        <h3 class="text-2xl font-semibold">Open Source</h3>
-        <div class="mt-6 space-y-6">
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Taskdesk — reminder scheduling fix
-              </h4>
-              <span class="text-sm text-gray-500">Dec 2026 · TypeScript</span>
-            </div>
-            <p class="text-sm text-gray-500 mt-0.5">
-              Open-source app that runs AI coding agents in the background
-            </p>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Found and fixed calendar bugs in reminder scheduling: "in 1
-                month" from the 31st skipped a month, and "tomorrow" times
-                landed an hour off or a day late on daylight saving nights.
-              </li>
-              <li>
-                Added regression tests that run each case in its own time zone
-                (Berlin, Los Angeles, Nuuk, Santiago, UTC), and reported a
-                separate browser/server time zone mismatch for the maintainers.
-              </li>
-            </ul>
-            <div class="mt-3 flex flex-wrap gap-3">
-              <a
-                class="text-sm underline text-blue-600"
-                href="https://github.com/taskdeskdev/taskdesk/pull/950"
-                target="_blank"
-                >Pull request →</a
-              >
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/taskdeskdev/taskdesk/issues/948"
-                target="_blank"
-                >Issue #948 →</a
-              >
-              <a
-                class="text-sm underline text-gray-600"
-                href="https://github.com/taskdeskdev/taskdesk/issues/949"
-                target="_blank"
-                >Issue #949 →</a
-              >
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Experience -->
-      <section id="experience" class="py-12">
-        <h3 class="text-2xl font-semibold">Experience</h3>
-        <div class="mt-6 space-y-6">
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Software Development Engineer Intern — Amazon Lab126
-              </h4>
-              <span class="text-sm text-gray-500"
-                >Sep 2026 – Dec 2026 · Sunnyvale, CA</span
-              >
-            </div>
-            <p class="text-sm text-gray-500 mt-0.5">
-              Fire TV · Python, Perfetto SQL, AOSP, Android, Linux, AWS Bedrock
-            </p>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Engineered ArgusLens, a Python framework that automates Perfetto trace analysis on Fire TV, deciding whether app launch, UI scrolling and video playback performance regressed or only varied, and pinpointing the cause in the trace.
-              </li>
-              <li>
-                Developed app-agnostic Perfetto SQL latency KPIs on the Perfetto standard library, validated on the test app and the production Fire TV launcher, with checks that reject incomplete traces and name the missing data sources.
-              </li>
-              <li>
-                Built a deterministic attribution engine that splits regression time across thread states, Binder IPC, lock contention and GC, plus a Strands agent on AWS Bedrock, restricted to saved queries, that posts trace-backed root-cause reports to Jira.
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Software Engineering Intern — Kyocera International, Inc.
-              </h4>
-              <span class="text-sm text-gray-500"
-                >Jun 2026 – Sep 2026 · San Diego, CA</span
-              >
-            </div>
-            <p class="text-sm text-gray-500 mt-0.5">
-              Manufacturing digitalization, MES traceability &amp; barcode
-              automation · Django, Celery, Redis, MSSQL, Docker, Azure
-            </p>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Developed a Django-based MES traceability pilot for a flip chip cleanroom process, with a ScanEvent model connecting 2D barcode reads to production units, work orders, stations, validation status and audit history.
-              </li>
-              <li>
-                Implemented a Python scan ingestion pipeline for conveyor-mounted Keyence scanners: Data Matrix parsing, 5-state validation, duplicate detection and durable raw-scan retention to SQLite (dev) and MSSQL (prod).
-              </li>
-              <li>
-                Containerized the stack with Docker Compose, Celery/Redis workers and an Azure Blob Storage data layer, enabling hardware-independent development and end-to-end pipeline validation.
-              </li>
-              <li>
-                Shipped operator and QA tools: a live scan dashboard, lot review with recount-aware count checks and CSV export, a versioned lot barcode API, and a seeded simulator for testing without hardware.
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Full-Stack Software Engineering Intern — AutomatiqGPT.ai
-              </h4>
-              <span class="text-sm text-gray-500"
-                >Apr 2026 – Jun 2026 · San Diego, CA (Remote)</span
-              >
-            </div>
-            <p class="text-sm text-gray-500 mt-0.5">
-              Node.js, Express, React, Supabase, Anthropic/OpenAI API
-            </p>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Designed and shipped an in-memory agent registry that merged
-                static bot definitions with Supabase metadata across about 153
-                production bots, enabling live bot updates without server
-                restarts.
-              </li>
-              <li>
-                Built provider routing for Claude through the Anthropic SDK
-                while preserving the existing OpenAI execution path.
-              </li>
-              <li>
-                Developed a Bot Builder REST API for generating, saving, and
-                approving bots with structured tool calls, Supabase persistence,
-                and Auth0 JWT authorization.
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Undergraduate Researcher — UCSD Chiba Lab
-              </h4>
-              <span class="text-sm text-gray-500"
-                >May 2025 – Feb 2026 · La Jolla, CA</span
-              >
-            </div>
-            <p class="text-sm text-gray-500 mt-0.5">
-              Python, pandas, data pipelines, EDA
-            </p>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Built Python/pandas pipelines to clean and transform auditory
-                and biometric time-series datasets, improving readiness for
-                statistical analysis and research EDA.
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">Summer Intern — Stradling Law</h4>
-              <span class="text-sm text-gray-500"
-                >Jun 2022 – Aug 2022 · Newport Beach, CA</span
-              >
-            </div>
-            <p class="text-sm text-gray-500 mt-0.5">
-              Excel, hardware/software support, SQL
-            </p>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Streamlined data entry + validation workflows, reducing document
-                preparation time by ~25%.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <h3 class="text-2xl font-semibold mt-10">Leadership</h3>
-        <div class="mt-6 space-y-6">
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Developer — Triton Web Developers
-              </h4>
-              <span class="text-sm text-gray-500"
-                >Apr 2026 – Present · La Jolla, CA</span
-              >
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc list-inside">
-              <li>
-                Selected as one of 12 members from a competitive applicant pool
-                to deliver web solutions for campus clients.
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Co-President — Vietnamese Student Association at UCSD
-              </h4>
-              <span class="text-sm text-gray-500"
-                >May 2026 – Present · La Jolla, CA</span
-              >
-            </div>
-            <ul
-              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
-            >
-              <li>
-                Lead executive board operations for a 600+ member cultural
-                organization, building on prior Co-Events Chair work across
-                major events, membership systems, and digital tools.
-              </li>
-            </ul>
-          </div>
-
-          <div class="border-l-2 border-neutral-200 pl-5">
-            <div class="flex flex-wrap justify-between items-baseline gap-2">
-              <h4 class="font-semibold">
-                Social Lead — Association for Computing Machinery AI
-              </h4>
-              <span class="text-sm text-gray-500"
-                >Sep 2025 – May 2026 · La Jolla, CA</span
-              >
-            </div>
-            <ul class="mt-2 text-sm text-gray-700 list-disc list-inside">
-              <li>
-                Hosted and coordinated AI-focused community events drawing 100+
-                students per quarter.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- About -->
-      <section id="about" class="py-12">
-        <h3 class="text-2xl font-semibold">About</h3>
-        <div class="mt-6 max-w-4xl">
-          <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass spec ledger">
+          <article class="row">
+            <p class="when">Sep 2026 – Dec 2026<span>Sunnyvale, CA</span></p>
             <div>
-              <h4 class="font-semibold text-lg mb-3">Education</h4>
-              <p class="text-sm mb-1">
-                <strong>University of California, San Diego</strong>
-              </p>
-              <p class="text-sm mb-1">
-                B.S. Mathematics-Computer Science
-              </p>
-              <p class="text-sm text-gray-600 mb-3">Sep 2023 – Jun 2027</p>
-              <p class="text-sm">
-                <strong>Relevant Courses:</strong> Software Engineering,
-                Advanced Data Structures, Design & Analysis of Algorithms,
-                Database Systems
-              </p>
-              <p class="text-sm mt-3">
-                <strong>Organizations:</strong> Triton Web Developers,
-                Vietnamese Student Association, Association for Computing
-                Machinery AI
-              </p>
+              <h3>Software Development Engineer Intern <span class="org">· Amazon Lab126</span></h3>
+              <p class="meta">Fire TV · Python, Perfetto SQL, AOSP, Android, Linux, AWS Bedrock</p>
+              <ul>
+                <li>
+                  Engineered ArgusLens, a Python framework that automates Perfetto trace analysis on
+                  Fire TV, deciding whether app launch, UI scrolling and video playback performance
+                  regressed or only varied, and pinpointing the cause in the trace.
+                </li>
+                <li>
+                  Developed app-agnostic Perfetto SQL latency KPIs on the Perfetto standard library,
+                  validated on the test app and the production Fire TV launcher, with checks that
+                  reject incomplete traces and name the missing data sources.
+                </li>
+                <li>
+                  Built a deterministic attribution engine that splits regression time across thread
+                  states, Binder IPC, lock contention and GC, plus a Strands agent on AWS Bedrock,
+                  restricted to saved queries, that posts trace-backed root-cause reports to Jira.
+                </li>
+              </ul>
             </div>
+          </article>
 
+          <article class="row">
+            <p class="when">Jun 2026 – Sep 2026<span>San Diego, CA</span></p>
             <div>
-              <h4 class="font-semibold text-lg mb-3">Technical Skills</h4>
-              <div class="space-y-3">
-                <div>
-                  <p class="text-sm font-medium text-gray-700">Languages</p>
-                  <p class="text-sm text-gray-600">
-                    Python, SQL, Java, C++, HTML/CSS, JavaScript, TypeScript
-                  </p>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-gray-700">Frontend</p>
-                  <p class="text-sm text-gray-600">
-                    React, Next.js, Vite, Tailwind CSS, React Query, React Hook
-                    Form
-                  </p>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-gray-700">
-                    Backend & Data
-                  </p>
-                  <p class="text-sm text-gray-600">
-                    Node.js, Express.js, FastAPI, REST APIs, PostgreSQL, MySQL,
-                    SQLite, Redis, Supabase, DynamoDB, JWT, OpenAPI,
-                    OpenTelemetry
-                  </p>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-gray-700">
-                    Cloud & DevOps
-                  </p>
-                  <p class="text-sm text-gray-600">
-                    AWS (EC2, S3, Lambda), Vercel, Docker, Kubernetes, CI/CD,
-                    pytest, Jest
-                  </p>
-                </div>
-                <div>
-                  <p class="text-sm font-medium text-gray-700">
-                    AI & Data
-                  </p>
-                  <p class="text-sm text-gray-600">
-                    Anthropic API, OpenAI API, pandas, Plotly, React Query,
-                    React Hook Form
-                  </p>
-                </div>
+              <h3>Software Engineering Intern <span class="org">· Kyocera International, Inc.</span></h3>
+              <p class="meta">
+                Manufacturing digitalization, MES traceability &amp; barcode automation · Django,
+                Celery, Redis, MSSQL, Docker, Azure
+              </p>
+              <ul>
+                <li>
+                  Developed a Django-based MES traceability pilot for a flip chip cleanroom process,
+                  with a ScanEvent model connecting 2D barcode reads to production units, work
+                  orders, stations, validation status and audit history.
+                </li>
+                <li>
+                  Implemented a Python scan ingestion pipeline for conveyor-mounted Keyence scanners:
+                  Data Matrix parsing, 5-state validation, duplicate detection and durable raw-scan
+                  retention to SQLite (dev) and MSSQL (prod).
+                </li>
+                <li>
+                  Containerized the stack with Docker Compose, Celery/Redis workers and an Azure Blob
+                  Storage data layer, enabling hardware-independent development and end-to-end
+                  pipeline validation.
+                </li>
+                <li>
+                  Shipped operator and QA tools: a live scan dashboard, lot review with
+                  recount-aware count checks and CSV export, a versioned lot barcode API, and a
+                  seeded simulator for testing without hardware.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="when">Apr 2026 – Jun 2026<span>San Diego, CA (Remote)</span></p>
+            <div>
+              <h3>Full-Stack Software Engineering Intern <span class="org">· AutomatiqGPT.ai</span></h3>
+              <p class="meta">Node.js, Express, React, Supabase, Anthropic/OpenAI API</p>
+              <ul>
+                <li>
+                  Designed and shipped an in-memory agent registry that merged static bot definitions
+                  with Supabase metadata across about 153 production bots, enabling live bot updates
+                  without server restarts.
+                </li>
+                <li>
+                  Built provider routing for Claude through the Anthropic SDK while preserving the
+                  existing OpenAI execution path.
+                </li>
+                <li>
+                  Developed a Bot Builder REST API for generating, saving, and approving bots with
+                  structured tool calls, Supabase persistence, and Auth0 JWT authorization.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="when">May 2025 – Feb 2026<span>La Jolla, CA</span></p>
+            <div>
+              <h3>Undergraduate Researcher <span class="org">· UCSD Chiba Lab</span></h3>
+              <p class="meta">Python, pandas, data pipelines, EDA</p>
+              <ul>
+                <li>
+                  Built Python/pandas pipelines to clean and transform auditory and biometric
+                  time-series datasets, improving readiness for statistical analysis and research
+                  EDA.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="when">Jun 2022 – Aug 2022<span>Newport Beach, CA</span></p>
+            <div>
+              <h3>Summer Intern <span class="org">· Stradling Law</span></h3>
+              <p class="meta">Excel, hardware/software support, SQL</p>
+              <ul>
+                <li>
+                  Streamlined data entry + validation workflows, reducing document preparation time
+                  by ~25%.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="open-source" aria-labelledby="oss-h">
+        <div class="section-head">
+          <h2 id="oss-h">Open Source</h2>
+        </div>
+        <div class="glass spec ledger">
+          <article class="row">
+            <p class="when">Dec 2026<span>TypeScript</span></p>
+            <div>
+              <h3>Reminder scheduling fix <span class="org">· Taskdesk</span></h3>
+              <p class="meta">Open-source app that runs AI coding agents in the background</p>
+              <ul>
+                <li>
+                  Found and fixed calendar bugs in reminder scheduling: "in 1 month" from the 31st
+                  skipped a month, and "tomorrow" times landed an hour off or a day late on daylight
+                  saving nights.
+                </li>
+                <li>
+                  Added regression tests that run each case in its own time zone (Berlin, Los
+                  Angeles, Nuuk, Santiago, UTC), and reported a separate browser/server time zone
+                  mismatch for the maintainers.
+                </li>
+              </ul>
+              <div class="links">
+                <a href="https://github.com/taskdeskdev/taskdesk/pull/950" target="_blank" rel="noopener">Pull request<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a href="https://github.com/taskdeskdev/taskdesk/issues/948" target="_blank" rel="noopener">Issue #948<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a href="https://github.com/taskdeskdev/taskdesk/issues/949" target="_blank" rel="noopener">Issue #949<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
               </div>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-h">
+        <div class="section-head">
+          <h2 id="projects-h">Projects</h2>
+        </div>
+        <div class="glass spec ledger">
+          <article class="row lead">
+            <div>
+              <h3>VSA at UCSD Website <span class="org">· Full-stack web platform</span></h3>
+              <p class="meta">May 2025 · 600+ members</p>
+              <p class="desc">
+                Built a production React/TypeScript + Supabase platform for 600+ VSA members,
+                supporting public pages and admin workflows for events, attendance, points, content
+                management, yearly leaderboards, and house standings.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>PostgreSQL</li>
+                <li>Supabase</li>
+              </ul>
+              <div class="links">
+                <a href="https://vsaatucsd.com/" target="_blank" rel="noopener">Live site<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a href="https://github.com/hhavynn/vsa-website" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="glass spec ledger stack">
+          <article class="row">
+            <p class="when">Oct 2026</p>
+            <div>
+              <h3>Fantasy Intel <span class="org">· Fantasy football analytics</span></h3>
+              <p class="desc">
+                Football analytics platform with per-position ridge regression projections trained
+                on 2019–2026 nflverse data (walk-forward validation, bootstrap 95% CIs), a logistic
+                availability model that cut held-out MAE 7–36% by position, and a weekly retraining
+                cycle benchmarked against ESPN's projections.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Next.js</li>
+                <li>NumPy</li>
+                <li>FastAPI</li>
+                <li>Python</li>
+                <li>DuckDB</li>
+              </ul>
+              <div class="links">
+                <a href="https://github.com/hhavynn/fantasy" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="when">Jun 2026</p>
+            <div>
+              <h3>Matcha Scout <span class="org">· AI matcha recommender</span></h3>
+              <p class="desc">
+                AI-powered recommendation app that converts drink reviews into structured taste
+                profiles and ranks matcha drinks by strength, sweetness, creaminess, earthiness, and
+                bitterness preferences. Deployed with a Next.js frontend and FastAPI backend on
+                Vercel, with PostgreSQL for data.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Next.js</li>
+                <li>FastAPI</li>
+                <li>PostgreSQL</li>
+                <li>Vercel</li>
+                <li>Docker</li>
+              </ul>
+              <div class="links">
+                <a href="https://github.com/hhavynn/matcha-scout" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="when">Apr 2026</p>
+            <div>
+              <h3>Triton Fetch <span class="org">· Chrome extension</span></h3>
+              <p class="desc">
+                Chrome MV3 extension that captures authorized UCSD lecture HLS and transcript
+                resources, extracts Canvas/Kaltura metadata, and sends downloads to a Python native
+                messaging host powered by yt-dlp.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Chrome APIs</li>
+                <li>yt-dlp</li>
+              </ul>
+              <div class="links">
+                <a href="https://github.com/hhavynn/ucsd-podcast-downloader" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="row">
+            <p class="when">Mar 2026</p>
+            <div>
+              <h3>Study Sessions API <span class="org">· REST API</span></h3>
+              <p class="desc">
+                Express + PostgreSQL REST API for tracking study sessions with full CRUD,
+                course/date filtering, Docker Compose health checks, and a CI gate that builds the
+                Docker image after Jest + Supertest integration tests pass.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Node.js / Express</li>
+                <li>PostgreSQL</li>
+                <li>Docker</li>
+                <li>GitHub Actions</li>
+                <li>Jest</li>
+              </ul>
+              <div class="links">
+                <a href="https://github.com/hhavynn" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="leadership" aria-labelledby="leadership-h">
+        <div class="section-head">
+          <h2 id="leadership-h">Leadership</h2>
+        </div>
+        <div class="glass spec ledger">
+          <article class="row">
+            <p class="when">May 2026 – Present<span>La Jolla, CA</span></p>
+            <div>
+              <h3>Co-President <span class="org">· Vietnamese Student Association at UCSD</span></h3>
+              <ul>
+                <li>
+                  Lead executive board operations for a 600+ member cultural organization, building
+                  on prior Co-Events Chair work across major events, membership systems, and digital
+                  tools.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="row">
+            <p class="when">Apr 2026 – Present<span>La Jolla, CA</span></p>
+            <div>
+              <h3>Developer <span class="org">· Triton Web Developers</span></h3>
+              <ul>
+                <li>
+                  Selected as one of 12 members from a competitive applicant pool to deliver web
+                  solutions for campus clients.
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="row">
+            <p class="when">Sep 2025 – May 2026<span>La Jolla, CA</span></p>
+            <div>
+              <h3>Social Lead <span class="org">· Association for Computing Machinery AI</span></h3>
+              <ul>
+                <li>Hosted and coordinated AI-focused community events drawing 100+ students per quarter.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-h">
+        <div class="section-head">
+          <h2 id="about-h">About</h2>
+        </div>
+        <div class="split">
+          <div class="glass spec pad">
+            <h3>Education</h3>
+            <p><strong>University of California, San Diego</strong></p>
+            <p>B.S. Mathematics-Computer Science · Sep 2023 – Jun 2027</p>
+            <p>
+              <strong>Relevant courses:</strong> Software Engineering, Advanced Data Structures,
+              Design &amp; Analysis of Algorithms, Database Systems
+            </p>
+            <p>
+              <strong>Organizations:</strong> Triton Web Developers, Vietnamese Student Association,
+              Association for Computing Machinery AI
+            </p>
+          </div>
+          <div class="glass spec pad">
+            <h3>Technical skills</h3>
+            <dl class="skills">
+              <div>
+                <dt>Languages</dt>
+                <dd>Python, SQL, Java, C++, HTML/CSS, JavaScript, TypeScript</dd>
+              </div>
+              <div>
+                <dt>Frontend</dt>
+                <dd>React, Next.js, Vite, Tailwind CSS, React Query, React Hook Form</dd>
+              </div>
+              <div>
+                <dt>Backend &amp; data</dt>
+                <dd>
+                  Node.js, Express.js, FastAPI, REST APIs, PostgreSQL, MySQL, SQLite, Redis,
+                  Supabase, DynamoDB, JWT, OpenAPI, OpenTelemetry
+                </dd>
+              </div>
+              <div>
+                <dt>Cloud &amp; DevOps</dt>
+                <dd>AWS (EC2, S3, Lambda), Vercel, Docker, Kubernetes, CI/CD, pytest, Jest</dd>
+              </div>
+              <div>
+                <dt>AI &amp; data</dt>
+                <dd>Anthropic API, OpenAI API, pandas, Plotly, React Query, React Hook Form</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      <!-- Contact -->
-      <section id="contact" class="py-12">
-        <h3 class="text-2xl font-semibold">Contact</h3>
-        <div class="mt-6 max-w-2xl">
-          <p class="text-sm mb-4">
-            Let's connect — always open to discussing opportunities,
-            collaborations, or technology.
-          </p>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="flex items-center space-x-3">
-              <span class="text-sm font-medium">Email:</span>
-              <a
-                href="mailto:havynnguyen9@gmail.com"
-                class="text-sm text-blue-600 hover:underline"
-                >havynnguyen9@gmail.com</a
-              >
-            </div>
-            <div class="flex items-center space-x-3">
-              <span class="text-sm font-medium">Phone:</span>
-              <a
-                href="tel:+17142085805"
-                class="text-sm text-blue-600 hover:underline"
-                >(714) 208-5805</a
-              >
-            </div>
-            <div class="flex items-center space-x-3">
-              <span class="text-sm font-medium">LinkedIn:</span>
-              <a
-                href="https://linkedin.com/in/havynnguyen"
-                target="_blank"
-                class="text-sm text-blue-600 hover:underline"
-                >linkedin.com/in/havynnguyen</a
-              >
-            </div>
-            <div class="flex items-center space-x-3">
-              <span class="text-sm font-medium">GitHub:</span>
-              <a
-                href="https://github.com/hhavynn"
-                target="_blank"
-                class="text-sm text-blue-600 hover:underline"
-                >github.com/hhavynn</a
-              >
-            </div>
+      <section id="contact" aria-labelledby="contact-h">
+        <div class="glass spec contact">
+          <h2 id="contact-h">Let's connect</h2>
+          <p>Always open to discussing opportunities, collaborations, or technology.</p>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:havynnguyen9@gmail.com">havynnguyen9@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+17142085805">(714) 208-5805</a></li>
+            <li><span>LinkedIn</span><a href="https://linkedin.com/in/havynnguyen" target="_blank" rel="noopener">linkedin.com/in/havynnguyen</a></li>
+            <li><span>GitHub</span><a href="https://github.com/hhavynn" target="_blank" rel="noopener">github.com/hhavynn</a></li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="Havyn Nguyen Resume.pdf">
+              <svg aria-hidden="true"><use href="#i-doc" /></svg>View resume
+            </a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="py-8 text-center text-sm text-neutral-500">
-      © <span id="y"></span> Havyn Nguyen
-    </footer>
+    <footer class="wrap">© <span id="y">2026</span> Havyn Nguyen</footer>
+
     <script>
       document.getElementById("y").textContent = new Date().getFullYear();
+
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById("theme");
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        function isDark() {
+          var t = root.dataset.theme;
+          return t ? t === "dark" : mq.matches;
+        }
+        function sync() {
+          btn.setAttribute("aria-label", isDark() ? "Switch to light theme" : "Switch to dark theme");
+          if (root.dataset.theme) {
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+              m.setAttribute("content", isDark() ? "#0b0e1a" : "#eef0f7");
+              m.removeAttribute("media");
+            });
+          }
+        }
+        btn.addEventListener("click", function () {
+          var next = isDark() ? "light" : "dark";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          sync();
+        });
+        mq.addEventListener("change", sync);
+        sync();
+      })();
+
+      (function () {
+        if (!window.matchMedia("(pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        document.querySelectorAll(".glass.spec").forEach(function (el) {
+          el.addEventListener("pointermove", function (e) {
+            var r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", e.clientX - r.left + "px");
+            el.style.setProperty("--my", e.clientY - r.top + "px");
+            el.classList.add("lit");
+          });
+          el.addEventListener("pointerleave", function () {
+            el.classList.remove("lit");
+          });
+        });
+      })();
     </script>
   </body>
 </html>
