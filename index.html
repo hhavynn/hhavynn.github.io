@@ -588,7 +588,7 @@
       /* About */
       .split {
         display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        grid-template-columns: minmax(0, 1fr);
         align-items: start;
         gap: 16px;
       }
@@ -618,10 +618,15 @@
         font-weight: 600;
       }
 
+      .wide {
+        grid-column: 1 / -1;
+      }
+
       .skills {
         margin: 0;
         display: grid;
-        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px 32px;
       }
 
       .skills dt {
@@ -695,9 +700,15 @@
         .split {
           grid-template-columns: 1fr;
         }
+        .skills {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       @media (max-width: 640px) {
+        .skills {
+          grid-template-columns: 1fr;
+        }
         .has-logo > :not(.logo):not(h3):not(.meta) {
           grid-column: 1 / -1;
         }
@@ -1017,6 +1028,30 @@
         </div>
         <div class="glass ledger stack">
           <article class="row">
+            <p class="when">Nov 2026</p>
+            <div>
+              <h3>ETF Strategy Lab <span class="org">· Backtesting and paper trading</span></h3>
+              <p class="desc">
+                Research system that tests whether ETF trend and momentum strategies beat buy-and-hold
+                SPY after costs and taxes. A layered pipeline (data, strategy, portfolio, risk gate,
+                execution) with walk-forward runs, a deflated Sharpe ratio, an experiment registry
+                and a one-time two-year holdout. Daily paper trading on Alpaca runs from GitHub
+                Actions behind persistent risk limits and a kill switch, with no live-order path.
+                Finding: no strategy beat SPY on return, though all roughly halved max drawdown.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>pandas</li>
+                <li>Parquet</li>
+                <li>Alpaca API</li>
+                <li>GitHub Actions</li>
+                <li>pytest + mypy</li>
+              </ul>
+              <p class="meta">Private repository</p>
+            </div>
+          </article>
+
+          <article class="row">
             <p class="when">Oct 2026</p>
             <div>
               <h3>Fantasy Intel <span class="org">· Fantasy football analytics</span></h3>
@@ -1104,6 +1139,31 @@
               </div>
             </div>
           </article>
+
+          <article class="row">
+            <p class="when">Dec 2025</p>
+            <div>
+              <h3>Bot or Top? <span class="org">· Esports data analysis</span></h3>
+              <p class="desc">
+                Data science study of 888 professional League of Legends games from Oracle's Elixir:
+                permutation tests (10,000 runs) found bot-side ganks convert objectives more often
+                (92% vs 88%, p &lt; 0.001) with no significant win-rate gap. A tuned random forest
+                raised win-prediction AUC from 0.57 to 0.87, with a fairness check across groups,
+                published as an interactive React and Plotly site.
+              </p>
+              <ul class="tags" aria-label="Stack">
+                <li>Python</li>
+                <li>pandas</li>
+                <li>scikit-learn</li>
+                <li>Plotly</li>
+                <li>React</li>
+              </ul>
+              <div class="links">
+                <a href="https://hhavynn.github.io/leagueresearch/" target="_blank" rel="noopener">Live site<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a href="https://github.com/hhavynn/leagueresearch" target="_blank" rel="noopener">Code<svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1170,31 +1230,64 @@
               Association for Computing Machinery AI
             </p>
           </div>
-          <div class="glass pad">
+          <div class="glass pad wide">
             <h3>Technical skills</h3>
             <dl class="skills">
               <div>
                 <dt>Languages</dt>
-                <dd>Python, SQL, Java, C++, HTML/CSS, JavaScript, TypeScript</dd>
+                <dd>Python, TypeScript, JavaScript, SQL, Java, C++, HTML/CSS, Bash</dd>
               </div>
               <div>
                 <dt>Frontend</dt>
-                <dd>React, Next.js, Vite, Tailwind CSS, React Query, React Hook Form</dd>
+                <dd>
+                  React, Next.js, Vite, Tailwind CSS, React Router, React Query, React Hook Form, Zod,
+                  Framer Motion, Plotly.js, Chrome Extensions (MV3)
+                </dd>
               </div>
               <div>
-                <dt>Backend &amp; data</dt>
+                <dt>Backend &amp; APIs</dt>
                 <dd>
-                  Node.js, Express.js, FastAPI, REST APIs, PostgreSQL, MySQL, SQLite, Redis,
-                  Supabase, DynamoDB, JWT, OpenAPI, OpenTelemetry
+                  Node.js, Express.js, FastAPI, Django, Celery, Pydantic, REST APIs, OpenAPI, JWT,
+                  Supabase (Auth, Row Level Security, Edge Functions)
+                </dd>
+              </div>
+              <div>
+                <dt>Databases</dt>
+                <dd>
+                  PostgreSQL, MySQL, Microsoft SQL Server, SQLite, Redis, DynamoDB, DuckDB, Parquet
                 </dd>
               </div>
               <div>
                 <dt>Cloud &amp; DevOps</dt>
-                <dd>AWS (EC2, S3, Lambda), Vercel, Docker, Kubernetes, CI/CD, pytest, Jest</dd>
+                <dd>
+                  AWS (EC2, S3, Lambda, Bedrock), Azure Blob Storage, Vercel, Docker, Docker Compose,
+                  Kubernetes, GitHub Actions, CI/CD, Sentry, PostHog, OpenTelemetry
+                </dd>
               </div>
               <div>
-                <dt>AI &amp; data</dt>
-                <dd>Anthropic API, OpenAI API, pandas, Plotly, React Query, React Hook Form</dd>
+                <dt>Testing &amp; quality</dt>
+                <dd>
+                  pytest, Jest, React Testing Library, Supertest, Playwright, axe accessibility
+                  checks, mypy, Ruff, ESLint
+                </dd>
+              </div>
+              <div>
+                <dt>Data &amp; ML</dt>
+                <dd>
+                  pandas, NumPy, scikit-learn, Matplotlib, Plotly, Jupyter, regression, hypothesis
+                  and permutation testing, walk-forward validation, backtesting
+                </dd>
+              </div>
+              <div>
+                <dt>AI &amp; LLMs</dt>
+                <dd>
+                  Anthropic API, OpenAI API, Google Gemini API, AWS Bedrock, Strands Agents, LLM
+                  provider routing
+                </dd>
+              </div>
+              <div>
+                <dt>Systems &amp; tools</dt>
+                <dd>Android, AOSP, Perfetto (trace analysis, Perfetto SQL), Linux, Git, uv</dd>
               </div>
             </dl>
           </div>
