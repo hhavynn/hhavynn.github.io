@@ -6,7 +6,7 @@
     <title>Havyn Nguyen — Portfolio</title>
     <meta
       name="description"
-      content="Math-CS @ UCSD — Software engineering intern, full-stack developer, projects, resume, contact."
+      content="Math-CS @ UCSD, SDE Intern at Amazon Lab126 — full-stack developer, projects, open source, resume, contact."
     />
     <link rel="icon" href="favicon.ico" />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,6 +18,7 @@
       <h1 class="text-xl font-semibold">Havyn Nguyen</h1>
       <nav class="space-x-4 text-sm">
         <a href="#projects" class="hover:underline">Projects</a>
+        <a href="#open-source" class="hover:underline">Open Source</a>
         <a href="#experience" class="hover:underline">Experience</a>
         <a href="#about" class="hover:underline">About</a>
         <a href="#contact" class="hover:underline">Contact</a>
@@ -29,9 +30,10 @@
       <section class="py-16">
         <h2 class="text-4xl font-bold">Hi, I'm Havyn</h2>
         <p class="mt-4 max-w-2xl text-neutral-700">
-          B.S. Mathematics-Computer Science student at UC San Diego building
-          full-stack products, backend services, data pipelines, and developer
-          tools. I enjoy turning messy workflows into reliable software, from
+          B.S. Mathematics-Computer Science student at UC San Diego and
+          Software Development Engineer Intern at Amazon Lab126 (Fire TV, Fall
+          2026). I build full-stack products, backend services, data
+          pipelines, and developer tools. I enjoy turning messy workflows into reliable software, from
           AI-enabled bot infrastructure and REST APIs to production dashboards,
           Chrome extensions, and campus platforms used by hundreds of members.
         </p>
@@ -111,6 +113,54 @@
 
           <article class="p-6 rounded-lg border bg-white shadow-sm">
             <div class="flex justify-between items-start">
+              <h4 class="font-semibold text-lg">
+                Fantasy Intel — Fantasy Football Analytics
+              </h4>
+              <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
+                >2026</span
+              >
+            </div>
+            <p class="text-sm mt-3 text-gray-700">
+              Full-stack fantasy football research platform with player
+              research, matchup analysis, waiver, start/sit and trade tools.
+              Forecasts account for usage, injuries, teammates and defensive
+              matchups, and an evaluation workflow scores recorded pregame
+              projections against actual results and ESPN baselines.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span
+                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
+                >Next.js</span
+              >
+              <span
+                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
+                >TypeScript</span
+              >
+              <span
+                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
+                >FastAPI</span
+              >
+              <span
+                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
+                >Python</span
+              >
+              <span
+                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded"
+                >DuckDB</span
+              >
+            </div>
+            <div class="mt-4">
+              <a
+                class="text-sm underline text-gray-600"
+                href="https://github.com/hhavynn/fantasy"
+                target="_blank"
+                >Code →</a
+              >
+            </div>
+          </article>
+
+          <article class="p-6 rounded-lg border bg-white shadow-sm">
+            <div class="flex justify-between items-start">
               <h4 class="font-semibold text-lg">Triton Fetch</h4>
               <span class="text-xs text-gray-500 whitespace-nowrap ml-2"
                 >Apr 2026</span
@@ -139,7 +189,7 @@
             <div class="mt-4">
               <a
                 class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn"
+                href="https://github.com/hhavynn/ucsd-podcast-downloader"
                 target="_blank"
                 >Code →</a
               >
@@ -186,7 +236,7 @@
             <div class="mt-4">
               <a
                 class="text-sm underline text-gray-600"
-                href="https://github.com/hhavynn"
+                href="https://github.com/hhavynn/matcha-scout"
                 target="_blank"
                 >Code →</a
               >
@@ -240,6 +290,58 @@
         </div>
       </section>
 
+      <!-- Open Source -->
+      <section id="open-source" class="py-12">
+        <h3 class="text-2xl font-semibold">Open Source</h3>
+        <div class="mt-6 space-y-6">
+          <div class="border-l-2 border-neutral-200 pl-5">
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <h4 class="font-semibold">
+                Taskdesk — reminder scheduling fix
+              </h4>
+              <span class="text-sm text-gray-500">Dec 2026 · TypeScript</span>
+            </div>
+            <p class="text-sm text-gray-500 mt-0.5">
+              Open-source app that runs AI coding agents in the background
+            </p>
+            <ul
+              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
+            >
+              <li>
+                Found and fixed calendar bugs in reminder scheduling: "in 1
+                month" from the 31st skipped a month, and "tomorrow" times
+                landed an hour off or a day late on daylight saving nights.
+              </li>
+              <li>
+                Added regression tests that run each case in its own time zone
+                (Berlin, Los Angeles, Nuuk, Santiago, UTC), and reported a
+                separate browser/server time zone mismatch for the maintainers.
+              </li>
+            </ul>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <a
+                class="text-sm underline text-blue-600"
+                href="https://github.com/taskdeskdev/taskdesk/pull/950"
+                target="_blank"
+                >Pull request →</a
+              >
+              <a
+                class="text-sm underline text-gray-600"
+                href="https://github.com/taskdeskdev/taskdesk/issues/948"
+                target="_blank"
+                >Issue #948 →</a
+              >
+              <a
+                class="text-sm underline text-gray-600"
+                href="https://github.com/taskdeskdev/taskdesk/issues/949"
+                target="_blank"
+                >Issue #949 →</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Experience -->
       <section id="experience" class="py-12">
         <h3 class="text-2xl font-semibold">Experience</h3>
@@ -247,26 +349,51 @@
           <div class="border-l-2 border-neutral-200 pl-5">
             <div class="flex flex-wrap justify-between items-baseline gap-2">
               <h4 class="font-semibold">
-                Incoming Engineering Intern — Kyocera International, Inc.
+                Software Development Engineer Intern — Amazon Lab126
+              </h4>
+              <span class="text-sm text-gray-500"
+                >Sep 2026 – Dec 2026 · Sunnyvale, CA</span
+              >
+            </div>
+            <p class="text-sm text-gray-500 mt-0.5">Fire TV</p>
+            <ul
+              class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
+            >
+              <li>
+                Software engineering on the Fire TV team in a large-scale
+                consumer product environment; project details are internal.
+              </li>
+            </ul>
+          </div>
+
+          <div class="border-l-2 border-neutral-200 pl-5">
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+              <h4 class="font-semibold">
+                Software Engineering Intern — Kyocera International, Inc.
               </h4>
               <span class="text-sm text-gray-500"
                 >Jun 2026 – Sep 2026 · San Diego, CA</span
               >
             </div>
             <p class="text-sm text-gray-500 mt-0.5">
-              Software engineering, manufacturing digitalization, Python, SQL
+              Manufacturing systems / MES traceability · Django/DRF, Celery,
+              Redis, SQL Server, Docker, Azure
             </p>
             <ul
               class="mt-2 text-sm text-gray-700 space-y-1 list-disc list-inside"
             >
               <li>
-                Developing Python/SQL workflows to clean, transform, and analyze
-                manufacturing datasets for production reporting, traceability,
-                and operational decision-making.
+                Built a barcode scan capture pipeline for cleanroom
+                manufacturing: parse, validate, deduplicate, persist and audit.
               </li>
               <li>
-                Building internal reporting tools and dashboards for production
-                status, process bottlenecks, and manufacturing data trends.
+                Developed a hardware-independent scanner simulator and automated
+                validation workflows, including 30,000+ stress-test runs and 518
+                passing tests.
+              </li>
+              <li>
+                Worked with physical scanner integration, operational
+                dashboards, and Azure Blob Storage.
               </li>
             </ul>
           </div>
